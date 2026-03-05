@@ -1,0 +1,58 @@
+<div class="form-page">
+    <div class="form-container">
+        <div class="form-header">
+            <button class="btn-back" id="back-btn" (click)="goBack()">Retour</button>
+            <h1>{{ isEdit ? 'Modifier un atelier ghassen chaouch' : 'Créer un atelier ghassen chaouch' }}</h1>
+        </div>
+
+        <div *ngIf="loading" class="loading">Chargement...</div>
+        <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+        <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+            <div class="form-group" [class.invalid]="f['nom'].invalid && f['nom'].touched">
+                <label for="nom">Nom <span class="required">*</span></label>
+                <input id="nom" type="text" formControlName="nom" placeholder="Nom de l'atelier" />
+                <div class="error" *ngIf="f['nom'].invalid && f['nom'].touched">
+                    <span *ngIf="f['nom'].errors?.['required']">Le nom est obligatoire.</span>
+                    <span *ngIf="f['nom'].errors?.['minlength']">Minimum 5 caractères requis.</span>
+                </div>
+            </div>
+
+            <div class="form-group" [class.invalid]="f['emailFormateur'].invalid && f['emailFormateur'].touched">
+                <label for="emailFormateur">Email du formateur <span class="required">*</span></label>
+                <input id="emailFormateur" type="email" formControlName="emailFormateur"
+                    placeholder="email@exemple.com" />
+                <div class="error" *ngIf="f['emailFormateur'].invalid && f['emailFormateur'].touched">
+                    <span *ngIf="f['emailFormateur'].errors?.['required']">L'email est obligatoire.</span>
+                    <span *ngIf="f['emailFormateur'].errors?.['email']">Format d'email invalide.</span>
+                </div>
+            </div>
+
+            <div class="form-group" [class.invalid]="f['nbrParticipant'].invalid && f['nbrParticipant'].touched">
+                <label for="nbrParticipant">Nombre de participants <span class="required">*</span></label>
+                <input id="nbrParticipant" type="number" formControlName="nbrParticipant" placeholder="Minimum 16"
+                    min="16" />
+                <div class="error" *ngIf="f['nbrParticipant'].invalid && f['nbrParticipant'].touched">
+                    <span *ngIf="f['nbrParticipant'].errors?.['required']">Ce champ est obligatoire.</span>
+                    <span *ngIf="f['nbrParticipant'].errors?.['min']">Le nombre doit être supérieur à 15.</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="statut">Statut</label>
+                <select id="statut" formControlName="statut">
+                    <option [ngValue]="true">Actif</option>
+                    <option [ngValue]="false">Inactif</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-cancel" (click)="goBack()">Annuler</button>
+                <button type="submit" class="btn btn-submit" id="submit-btn" [disabled]="submitting">
+                    {{ submitting ? 'En cours...' : (isEdit ? 'Mettre à jour' : 'Créer') }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

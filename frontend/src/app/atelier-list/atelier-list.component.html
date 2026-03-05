@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Liste des Ateliers ghassen chaouch</h1>
+    <button class="btn btn-primary" id="create-atelier-btn" (click)="goToCreate()">
+      + Nouvel Atelier
+    </button>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <div *ngIf="!loading">
+    <p *ngIf="ateliers.length === 0" class="empty-msg">Aucun atelier enregistré.</p>
+
+    <table *ngIf="ateliers.length > 0" class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Email Formateur</th>
+          <th>Participants</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let atelier of ateliers">
+          <td>{{ atelier.id }}</td>
+          <td>{{ atelier.nom }}</td>
+          <td>{{ atelier.emailFormateur }}</td>
+          <td>{{ atelier.nbrParticipant }}</td>
+          <td>{{ atelier.statut ? 'Actif' : 'Inactif' }}</td>
+          <td>
+            <button class="btn btn-edit" [id]="'edit-btn-' + atelier.id"
+              (click)="goToEdit(atelier.id!)">Modifier</button>
+            <button class="btn btn-delete" [id]="'delete-btn-' + atelier.id"
+              (click)="deleteAtelier(atelier.id!)">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
